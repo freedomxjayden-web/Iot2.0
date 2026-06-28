@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>巴士智能通風系統 - Smart Bus Ventilation</title>
+    <style>
+        /* 賽博朋克風格 CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        :root {
+            --bg-color: #05050a;
+            --card-bg: rgba(10, 10, 25, 0.8);
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff0055;
+            --neon-yellow: #fcee0a;
+            --text-color: #e0e0ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding: 40px 20px;
+        }
+
+        /* 螢幕掃描線特效 */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+            z-index: 9999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* 大標題霓虹燈效果 */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 
+                0 0 5px var(--neon-cyan),
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-magenta);
+            margin-bottom: 60px;
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: 'SMART BUS VENTILATION SYSTEM';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 5px var(--neon-yellow);
+            letter-spacing: 5px;
+            width: 100%;
+            font-weight: 700;
+        }
+
+        /* 四個格子的 Grid 佈局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        /* 卡片基礎樣式 */
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 4px;
+            padding: 30px;
+            text-align: left;
+            text-decoration: none;
+            color: var(--text-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(5px);
+        }
+
+        /* 賽博朋克切邊/裝飾 */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            border-top: 12px solid var(--neon-magenta);
+            border-right: 12px solid transparent;
+            width: 0; height: 0;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            border-bottom: 12px solid var(--neon-yellow);
+            border-left: 12px solid transparent;
+            width: 0; height: 0;
+        }
+
+        /* 懸停動畫效果 */
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-magenta);
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.6);
+            background: rgba(15, 15, 35, 0.95);
+        }
+
+        /* 偶數卡片變更配色主題 */
+        .card:nth-child(even):hover {
+            border-color: var(--neon-yellow);
+            box-shadow: 0 0 30px rgba(252, 238, 10, 0.5);
+        }
+
+        .card-id {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.8rem;
+            color: var(--neon-magenta);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .card:nth-child(even) .card-id {
+            color: var(--neon-cyan);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #b0b0c5;
+            margin-bottom: 20px;
+        }
+
+        /* 晶片與感測器標籤樣式 */
+        .tech-tags {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-badge {
+            font-family: 'Orbitron', sans-serif;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            border-radius: 2px;
+            font-weight: bold;
+            text-shadow: 0 0 3px var(--neon-cyan);
+        }
+
+        .card:nth-child(even) .tech-badge {
+            background: rgba(252, 238, 10, 0.1);
+            border: 1px solid var(--neon-yellow);
+            color: var(--neon-yellow);
+            text-shadow: 0 0 3px var(--neon-yellow);
+        }
+
+        /* 跳轉箭頭 */
+        .arrow {
+            text-align: right;
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+            font-weight: bold;
+            transition: transform 0.3s ease, color 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .card:hover .arrow {
+            transform: translateX(8px);
+            color: var(--neon-magenta);
+        }
+        
+        .card:nth-child(even):hover .arrow {
+            color: var(--neon-yellow);
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            h1::after {
+                font-size: 0.75rem;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>巴士智能通風系統</h1>
+        
+        <div class="grid">
+            
+            <a href="design_concept.html" class="card">
+                <div>
+                    <span class="card-id">SYS_MOD // 01</span>
+                    <h2>設計理念</h2>
+                    <p>融合邊緣計算與物聯網科技，打造「主動式、智慧型、低能耗」的現代公共交通通風方案。以人為本，開創未來車廂空氣質素的新標準。</p>
+                </div>
+                <div class="arrow">ACCESS_SYS ➔</div>
+            </a>
+
+            <a href="system_principle.html" class="card">
+                <div>
+                    <span class="card-id">SYS_MOD // 02</span>
+                    <h2>系統原理</h2>
+                    <p>核心採用多晶片協同架構與高精度傳感器，實時監測車廂環境數據，並動態調節通風強度：</p>
+                    <div class="tech-tags">
+                        <span class="tech-badge">ESP32</span>
+                        <span class="tech-badge">SGP32</span>
+                        <span class="tech-badge">DHT22</span>
+                        <span class="tech-badge">K230</span>
+                    </div>
+                </div>
+                <div class="arrow">ACCESS_SYS ➔</div>
+            </a>
+
+            <a href="motivation.html" class="card">
+                <div>
+                    <span class="card-id">SYS_MOD // 03</span>
+                    <h2>研發背景與動機</h2>
+                    <p>點解要做呢個系統？傳統巴士車廂密閉且人流密集，極易積聚二氧化碳、異味及傳播病菌。本系統主動出擊，徹底解決大眾運輸的衛生與悶熱痛點。</p>
+                </div>
+                <div class="arrow">ACCESS_SYS ➔</div>
+            </a>
+
+            <a href="future_optimization.html" class="card">
+                <div>
+                    <span class="card-id">SYS_MOD // 04</span>
+                    <h2>未來優化方向</h2>
+                    <p>計劃引入 AI 預測演算法提前預判人流變化，並結合車聯網大數據與群集控制，進一步優化硬體能耗，實現更完美的智慧城市綠色交通升級。</p>
+                </div>
+                <div class="arrow">ACCESS_SYS ➔</div>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系統原理 - 巴士智能通風系統</title>
+    <style>
+        /* 賽博朋克風格 CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        :root {
+            --bg-color: #05050a;
+            --card-bg: rgba(10, 10, 25, 0.85);
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff0055;
+            --neon-yellow: #fcee0a;
+            --text-color: #e0e0ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 螢幕掃描線特效 */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+            z-index: 9999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* 返回按鈕 */
+        .btn-back {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            background: transparent;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-back:hover {
+            color: #000;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* 標題 */
+        <h1>系統原理</h1>
+        <div class="subtitle">SYSTEM_ARCHITECTURE // MODULE_02</div>
+
+        /* 概述區塊 */
+        .overview {
+            background: rgba(255, 0, 85, 0.05);
+            border-left: 4px solid var(--neon-magenta);
+            padding: 20px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            color: #c8c8d8;
+        }
+
+        /* 晶片硬體 Grid 佈局 */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* 硬體卡片樣式 */
+        .hw-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            padding: 25px;
+            position: relative;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
+        }
+
+        .hw-card::before {
+            content: 'UNIT_OK';
+            position: absolute;
+            top: 15px; right: 20px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.7rem;
+            color: var(--neon-yellow);
+            border: 1px solid var(--neon-yellow);
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .hw-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-cyan);
+            margin-bottom: 5px;
+        }
+
+        .hw-role {
+            font-size: 0.9rem;
+            color: var(--neon-magenta);
+            margin-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hw-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #b0b0c5;
+        }
+
+        /* 運作流程圖區塊 */
+        .workflow {
+            background: var(--card-bg);
+            border: 2px solid var(--neon-yellow);
+            padding: 35px;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(252, 238, 10, 0.1);
+        }
+
+        .workflow h2 {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 5px rgba(252, 238, 10, 0.5);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .flow-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            font-family: 'Orbitron', monospace;
+            background: var(--neon-magenta);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px var(--neon-magenta);
+        }
+
+        .step-text h3 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .step-text p {
+            font-size: 0.95rem;
+            color: #b0b0c5;
+            line-height: 1.5;
+        }
+
+        /* 響應式微調 */
+        @media (max-width: 600px) {
+            .hardware-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">◀ RETURN_TO_CORE</a>
+
+        <h1>系統原理</h1>
+        <div class="subtitle">SYSTEM_ARCHITECTURE // MODULE_02</div>
+
+        <div class="overview">
+            <p>本系統基於「邊緣運算與多感測器融合」架構。透過分散式晶片協同處理，將車廂內嘅氣體指標、溫濕度以及人流狀態進行即時分析，免除雲端傳輸延遲，直接解算並精準控制車載通風裝置。</p>
+        </div>
+
+        <div class="hardware-grid">
+            
+            <div class="hw-card">
+                <div class="hw-name">ESP32</div>
+                <div class="hw-role">中央通訊與中樞控制核心</div>
+                <div class="hw-desc">作為整個系統嘅網關與決策大腦。負責整合接收所有感測器數據，透過 PWM 控制通風風扇，並利用其 Wi-Fi/Bluetooth 功能將車廂數據實時同步至巴士控制後台。</div>
+            </div>
+
+            <div class="hw-card">
+                <div class="hw-name">SGP32</div>
+                <div class="hw-role">金屬氧化物總揮發性有機物感測器</div>
+                <div class="hw-desc">專職監測車廂內嘅空氣有害氣體。精準量測 TVOC（總揮發性有機物）同 eCO2（二氧化碳當量濃度），當乘客密集導致空氣混濁或出現異味時，系統會第一時間察覺。</div>
+            </div>
+
+            <div class="hw-card">
+                <div class="hw-name">DHT22</div>
+                <div class="hw-role">高精度數位溫濕度感測器</div>
+                <div class="hw-desc">實時監測車廂內嘅溫度與相對濕度。配合空氣質量數據，計算出人體在密閉空間嘅「體感悶熱指數」，防止因車廂冷氣不足或潮濕導致嘅乘客不適。</div>
+            </div>
+
+            <div class="hw-card">
+                <div class="hw-name">K230</div>
+                <div class="hw-role">高性能雙核 RISC-V AI 邊緣運算晶片</div>
+                <div class="hw-desc">負責系統嘅高級視覺與大數據預測分析。利用內建嘅 KPU（神經網路處理器），可外接鏡頭進行車廂內人流密度識別、口罩佩戴監測，提供「主動式通風」最核心嘅人流動態指標。</div>
+            </div>
+
+        </div>
+
+        <div class="workflow">
+            <h2>DATA_FLOW // 資料運作流程</h2>
+            
+            <div class="flow-step">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <h3>多維度數據採集 (Data Ingestion)</h3>
+                    <p>SGP32 與 DHT22 持續輪詢車廂空氣指標，同時 K230 AI 晶片即時估算車廂人流密度與呼吸強度潛在風險。</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <h3>邊緣融合算法 (Edge Fusion Algorithm)</h3>
+                    <p>數據匯總至 ESP32，主控晶片結合溫濕度、eCO2 濃度及人流系數，在本地端以模糊演算法計算出當前最優嘅「通風級別」。</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <h3>動態輸出執行 (Dynamic Execution)</h3>
+                    <p>ESP32 輸出相對應嘅 PWM 訊號調節風扇轉速，主動引入新鮮空氣，並將運作狀態加密打包，上傳至智慧城市交通聯網。</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

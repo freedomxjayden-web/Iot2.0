@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>設計理念 - 巴士智能通風系統</title>
+    <style>
+        /* 賽博朋克風格 CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        :root {
+            --bg-color: #05050a;
+            --card-bg: rgba(10, 10, 25, 0.8);
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff0055;
+            --neon-yellow: #fcee0a;
+            --text-color: #e0e0ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 螢幕掃描線特效 */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+            z-index: 9999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* 返回按鈕 */
+        .btn-back {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            background: transparent;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+            position: relative;
+        }
+
+        .btn-back:hover {
+            color: #000;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* 標題 */
+        h1 {
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-magenta), 0 0 20px var(--neon-magenta);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 5px var(--neon-yellow);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* 內容區塊 */
+        .content-section {
+            background: var(--card-bg);
+            border: 2px solid var(--neon-cyan);
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+            position: relative;
+            line-height: 1.8;
+        }
+
+        /* 切邊裝飾 */
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: -2px; right: 20px;
+            width: 50px; height: 4px;
+            background: var(--neon-magenta);
+            box-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        .concept-block {
+            margin-bottom: 30px;
+        }
+
+        .concept-block:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+        }
+
+        h2::before {
+            content: '// ';
+            color: var(--neon-magenta);
+            margin-right: 10px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        p {
+            color: #c8c8d8;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* 裝飾性代碼字體 */
+        .tech-info {
+            margin-top: 40px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">◀ RETURN_TO_CORE</a>
+
+        <h1>設計理念</h1>
+        <div class="subtitle">CORE_PHILOSOPHY // MODULE_01</div>
+
+        <div class="content-section">
+            
+            <div class="concept-block">
+                <h2>主動式智能防禦 (Active Intelligence)</h2>
+                <p>傳統巴士嘅通風系統通常係被動式運作，不論車廂內多唔多人，風速同換氣頻率都係固定不變。我們嘅設計理念核心在於「主動出擊」，透過車載邊緣計算晶片，即時感知車廂微環境嘅變化，在空氣質素轉差前自動調整，將被動通風升級為智能防禦。</p>
+            </div>
+
+            <div class="concept-block">
+                <h2>綠色低能耗與邊緣計算 (Green Edge Computing)</h2>
+                <p>在追求空氣質素嘅同時，我們拒絕以盲目消耗能源為代價。系統利用高效能嘅多晶片協同技術（Edge AI），喺本地端完成所有數據運算與動態調節，避免將數據傳回雲端所產生嘅延遲與功耗，實現極致嘅綠色節能與精準控制。</p>
+            </div>
+
+            <div class="concept-block">
+                <h2>以人為本嘅未來車廂 (Human-Centric Future)</h2>
+                <p>公共交通係城市嘅血脈。我們希望透過現代科技，解決大眾運輸長期以來密閉、悶熱、易傳播病菌同異味嘅痛點。利用多維度感測器模擬人體舒適度指標，開創出一個安全、舒適且充滿科技感嘅未來公共出行空間。</p>
+            </div>
+
+            <div class="tech-info">
+                <span>STATUS: ACTIVE</span>
+                <span>SYSTEM_VERSION: 1.0.4</span>
+                <span>ENCRYPTED_DATA: YES</span>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

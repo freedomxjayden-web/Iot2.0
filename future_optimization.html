@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未來優化方向 - 巴士智能通風系統</title>
+    <style>
+        /* 賽博朋克風格 CSS */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        :root {
+            --bg-color: #05050a;
+            --card-bg: rgba(10, 10, 25, 0.85);
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff0055;
+            --neon-yellow: #fcee0a;
+            --text-color: #e0e0ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* 螢幕掃描線特效 */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.04));
+            z-index: 9999;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* 返回按鈕 */
+        .btn-back {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            padding: 10px 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            background: transparent;
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        .btn-back:hover {
+            color: #000;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* 標題 */
+        h1 {
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-yellow), 0 0 20px var(--neon-yellow);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* 未來優化進程（時間軸樣式） */
+        .timeline {
+            position: relative;
+            border-left: 2px dashed var(--neon-yellow);
+            padding-left: 30px;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            border: 1px solid rgba(252, 238, 10, 0.3);
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(252, 238, 10, 0.05);
+        }
+
+        /* 時間軸節點小圓點 */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -41px;
+            top: 35px;
+            width: 18px;
+            height: 18px;
+            background: var(--bg-color);
+            border: 3px solid var(--neon-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-yellow);
+            z-index: 2;
+        }
+
+        .phase-tag {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.8rem;
+            color: var(--neon-magenta);
+            border: 1px solid var(--neon-magenta);
+            padding: 2px 8px;
+            display: inline-block;
+            margin-bottom: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .timeline-item h2 {
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .timeline-item p {
+            color: #b0b0c5;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* 裝飾性科技邊角 */
+        .corner-tag {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            color: rgba(0, 240, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">◀ RETURN_TO_CORE</a>
+
+        <h1>未來優化方向</h1>
+        <div class="subtitle">SYSTEM_EVOLUTION_LOG // MODULE_04</div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <span class="phase-tag">PHASE_01 // NEAR_FUTURE</span>
+                <h2>AI 人流預測與預判式換氣</h2>
+                <p>目前的 K230 晶片主要負責即時的人流計算。未來的優化將會引入「時間序列預測演算法」。系統會結合巴士的 GPS 定位與歷史大數據，提前預知下一站將會有大量乘客上車，並在巴士到站前 1 分鐘提早開大通風系統，做到「預判式換氣」，徹底消除空氣質素轉差的滯後效應。</p>
+                <div class="corner-tag">[SYS_UPD_01]</div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="phase-tag">PHASE_02 // V2X_INTEGRATION</span>
+                <h2>車聯網與群集控制 (Swarm Intelligence)</h2>
+                <p>將系統全面對接 5G 車聯網（V2X）。單個車廂的通風數據不再孤立，而是與整條路線的所有巴士聯網。透過雲端群集控制，巴士之間可以共享環境數據。例如當前車發現某段路段空氣污染嚴重（如隧道內），會立即通知後車暫時關閉外循環，改為內循環過濾，實現區域級的智慧防禦。</p>
+                <div class="corner-tag">[SYS_UPD_02]</div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="phase-tag">PHASE_03 // HARDWARE_UPGRADE</span>
+                <h2>動態流體控制與極致能源優化</h2>
+                <p>在硬體端進行優化，引入可變角度的導風翼與分區多組小風扇架構。利用流體力學（CFD）演算法，根據 K230 識別出的車廂內乘客分布位置，進行「精準定向送風」。唔需要成個車廂盲目開大風扇，邊度多人就吹邊度，將硬體能耗再降低 35%，達到真正的綠色低碳出行。</p>
+                <div class="corner-tag">[SYS_UPD_03]</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
